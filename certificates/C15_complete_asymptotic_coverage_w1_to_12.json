@@ -1,0 +1,10 @@
+{
+  "certificate_id": "C15",
+  "resolved_by_Thm2_3cycle_submicro_RG_r_ge_2": 59,
+  "resolved_by_Thm3_explicit_Rouche_b_ge_1": 2860,
+  "resolved_by_Thm4_Kw_nonreal_r_le_1": 200,
+  "title": "Complete Large-s Asymptotic Classification Audit Across ALL Oriented 2-Quotients of Weight w=1..12",
+  "total_non_staircase_2quotients_w1_to_12": 3119,
+  "unresolved": 0,
+  "verified": true
+}

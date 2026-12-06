@@ -1,0 +1,43 @@
+{
+  "certificate_id": "C11",
+  "title": "Exact-Q Quantitative Rouche Threshold Verification S_0(w) = 4*w^2*9^w (w=1..6)",
+  "verified": true,
+  "weights": [
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 36,
+      "rouche_margin_lt_1": true,
+      "w": 1
+    },
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 1296,
+      "rouche_margin_lt_1": true,
+      "w": 2
+    },
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 26244,
+      "rouche_margin_lt_1": true,
+      "w": 3
+    },
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 419904,
+      "rouche_margin_lt_1": true,
+      "w": 4
+    },
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 5904900,
+      "rouche_margin_lt_1": true,
+      "w": 5
+    },
+    {
+      "Bk_bound_ok": true,
+      "S0_w": 76527504,
+      "rouche_margin_lt_1": true,
+      "w": 6
+    }
+  ]
+}

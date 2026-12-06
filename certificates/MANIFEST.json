@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "all_verified": true,
+  "total_certificates": 16,
+  "certificates": [
+    {
+      "certificate_id": "C01",
+      "file": "C01_staircase_3cycle_character_law.json",
+      "verified": true,
+      "sha256": "12f76a1bab2c246543ea3b470b765c4b6fdaded33615af4c8b982df94af195ec",
+      "bytes": 1188
+    },
+    {
+      "certificate_id": "C02",
+      "file": "C02_universal_2core_factorization.json",
+      "verified": true,
+      "sha256": "37003a191f7f21e1803f029d167c25ebb73f2c75944301fea50ac2f67487d444",
+      "bytes": 207
+    },
+    {
+      "certificate_id": "C03",
+      "file": "C03_exact_psi3_hypergraph_polynomials.json",
+      "verified": true,
+      "sha256": "d9576dfa3207a9b551beef6977fbb31765d54b08164da5e03693cbe0659b4dd3",
+      "bytes": 1602
+    },
+    {
+      "certificate_id": "C04",
+      "file": "C04_submicro_rg_r2_tail_invariance.json",
+      "verified": true,
+      "sha256": "f706c4f2e55b2f377ef2683c04caa9b4670628b85b30bd4696fa84c60b692925",
+      "bytes": 761
+    },
+    {
+      "certificate_id": "C05",
+      "file": "C05_submicro_rg_r3_convergence.json",
+      "verified": true,
+      "sha256": "2f14a95927ac4416f9eb8433340b48fd0820281e9f5b6577708ca5a6086c95fa",
+      "bytes": 591
+    },
+    {
+      "certificate_id": "C06",
+      "file": "C06_submicro_rg_r4_delta4_convergence.json",
+      "verified": true,
+      "sha256": "19d9fb3f6c7e4907a27b44ab4282b377393bafc1b164c2ecf2aabe675e0cc1be",
+      "bytes": 258
+    },
+    {
+      "certificate_id": "C07",
+      "file": "C07_arbitrary_2quotient_universality.json",
+      "verified": true,
+      "sha256": "20f2b2764d764204bb16616ab641cc73a34f047efa75be8af7c7fc239603abfc",
+      "bytes": 1224
+    },
+    {
+      "certificate_id": "C08",
+      "file": "C08_mixed_quotient_b_ge_1_submicro.json",
+      "verified": true,
+      "sha256": "2c3585eec4544df76e89382fa916491552959946145c297dffb4bbf41dd141a7",
+      "bytes": 504
+    },
+    {
+      "certificate_id": "C09",
+      "file": "C09_exact_N3_tuple_count_cubic.json",
+      "verified": true,
+      "sha256": "ef33acf4045befddaf7388ccb82ac1137f39a00dd89d1b3a9245dadcefaa34f3",
+      "bytes": 177
+    },
+    {
+      "certificate_id": "C10",
+      "file": "C10_transposition_graph_excess_dichotomy.json",
+      "verified": true,
+      "sha256": "982dc63ca5081d72d74920c636638eca5664e25cecbdf611bc51d73d399cf69b",
+      "bytes": 191
+    },
+    {
+      "certificate_id": "C11",
+      "file": "C11_quantitative_rouche_S0_threshold.json",
+      "verified": true,
+      "sha256": "cb124d33946cb13c07814c4f6e5e9cc3a3bca3929b8ded1a929100fe34fe1ed2",
+      "bytes": 812
+    },
+    {
+      "certificate_id": "C12",
+      "file": "C12_Kw_real_rooted_census_w1_to_12.json",
+      "verified": true,
+      "sha256": "68c12ef2501195073bfec0387d26f3b6574b4452b5a7a13bbe5f2926c7e02544",
+      "bytes": 1885
+    },
+    {
+      "certificate_id": "C13",
+      "file": "C13_negative_cluster_submicro_3cycle.json",
+      "verified": true,
+      "sha256": "295e85149294dbde73afafa70c97ef9a9f79fd52ea7b2c87b4203578eb6789e4",
+      "bytes": 251
+    },
+    {
+      "certificate_id": "C14",
+      "file": "C14_finite_s_nonreal_certification.json",
+      "verified": true,
+      "sha256": "8691007dc02c7c9a81a4da43d2987db0bf6763730d514056b4b845109f713333",
+      "bytes": 1496
+    },
+    {
+      "certificate_id": "C15",
+      "file": "C15_complete_asymptotic_coverage_w1_to_12.json",
+      "verified": true,
+      "sha256": "289e119bb707899eb9e9697261128013e65037acbc7b059065ee62e4e690ae59",
+      "bytes": 381
+    },
+    {
+      "certificate_id": "C16",
+      "file": "C16_ast_zero_float_audit.json",
+      "verified": true,
+      "sha256": "64b2a0c7a918c75da4abaa4c25306b76d06dcc41e0b54f5b5a3e44ceaf7314dc",
+      "bytes": 117
+    }
+  ]
+}

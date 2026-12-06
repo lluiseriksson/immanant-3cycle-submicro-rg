@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "err_s27000_lt_1_100": true,
+      "monotonic_shrinkage": true,
+      "mu": [
+        2,
+        1
+      ],
+      "nu": [
+        1
+      ]
+    },
+    {
+      "err_s27000_lt_1_100": true,
+      "monotonic_shrinkage": true,
+      "mu": [
+        2,
+        1
+      ],
+      "nu": [
+        1,
+        1
+      ]
+    }
+  ],
+  "certificate_id": "C08",
+  "title": "Exact-Q Mixed-Quotient (b >= 1) Sub-Microscopic 3-Cycle Convergence at z = 4/s + 4*xi/s^{5/3}",
+  "verified": true
+}

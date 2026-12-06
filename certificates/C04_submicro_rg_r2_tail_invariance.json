@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "err_s1000_lt_1_20": true,
+      "err_s27000_lt_1_500": true,
+      "monotonic_shrinkage": true,
+      "mu": [
+        2,
+        1
+      ],
+      "v": 0
+    },
+    {
+      "err_s1000_lt_1_20": true,
+      "err_s27000_lt_1_500": true,
+      "monotonic_shrinkage": true,
+      "mu": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "v": 1
+    },
+    {
+      "err_s1000_lt_1_20": true,
+      "err_s27000_lt_1_500": true,
+      "monotonic_shrinkage": true,
+      "mu": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "v": 2
+    }
+  ],
+  "certificate_id": "C04",
+  "title": "Exact-Q Sub-Microscopic s^{-5/3} Tail-Invariant Convergence lambda_{2,v} (v=0,1,2) -> xi^3 - 2",
+  "verified": true
+}

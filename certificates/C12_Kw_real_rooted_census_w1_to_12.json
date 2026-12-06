@@ -1,0 +1,94 @@
+{
+  "by_weight": [
+    {
+      "non_staircase_real": [],
+      "partitions": 1,
+      "real_rooted": 1,
+      "staircase_tails": 1,
+      "w": 1
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 2,
+      "real_rooted": 1,
+      "staircase_tails": 1,
+      "w": 2
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 3,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 3
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 5,
+      "real_rooted": 1,
+      "staircase_tails": 1,
+      "w": 4
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 7,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 5
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 11,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 6
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 15,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 7
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 22,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 8
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 30,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 9
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 42,
+      "real_rooted": 3,
+      "staircase_tails": 3,
+      "w": 10
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 56,
+      "real_rooted": 2,
+      "staircase_tails": 2,
+      "w": 11
+    },
+    {
+      "non_staircase_real": [],
+      "partitions": 77,
+      "real_rooted": 3,
+      "staircase_tails": 3,
+      "w": 12
+    }
+  ],
+  "certificate_id": "C12",
+  "title": "Exhaustive Multiplicity-Aware Real-Root Census of mu_{K_w}^mu(u) Across All 271 Partitions (w=1..12)",
+  "total_partitions_checked": 271,
+  "total_real_rooted": 23,
+  "total_staircase_tails": 23,
+  "verified": true
+}

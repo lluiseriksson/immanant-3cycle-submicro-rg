@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 10,
+      "sturm_real_roots": 1,
+      "v": 0,
+      "w": 3
+    },
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 20,
+      "sturm_real_roots": 1,
+      "v": 0,
+      "w": 3
+    },
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 10,
+      "sturm_real_roots": 3,
+      "v": 1,
+      "w": 5
+    },
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 20,
+      "sturm_real_roots": 3,
+      "v": 1,
+      "w": 5
+    },
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 10,
+      "sturm_real_roots": 5,
+      "v": 2,
+      "w": 7
+    },
+    {
+      "non_real_certified": true,
+      "r": 2,
+      "s": 20,
+      "sturm_real_roots": 5,
+      "v": 2,
+      "w": 7
+    },
+    {
+      "non_real_certified": true,
+      "r": 3,
+      "s": 10,
+      "sturm_real_roots": 2,
+      "v": 0,
+      "w": 6
+    },
+    {
+      "non_real_certified": true,
+      "r": 3,
+      "s": 20,
+      "sturm_real_roots": 2,
+      "v": 0,
+      "w": 6
+    },
+    {
+      "non_real_certified": true,
+      "r": 3,
+      "s": 10,
+      "sturm_real_roots": 2,
+      "v": 1,
+      "w": 8
+    },
+    {
+      "non_real_certified": true,
+      "r": 3,
+      "s": 20,
+      "sturm_real_roots": 4,
+      "v": 1,
+      "w": 8
+    }
+  ],
+  "certificate_id": "C14",
+  "title": "Exact-Q Finite-s Non-Real-Rootedness Certification for Staircase-Tail 2-Quotients lambda_{r,v}",
+  "verified": true
+}

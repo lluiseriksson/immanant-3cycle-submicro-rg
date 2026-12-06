@@ -1,0 +1,8 @@
+{
+  "certificate_id": "C13",
+  "err_s27000_lt_1_500": true,
+  "monotonic_shrinkage": true,
+  "target_ratio": "2",
+  "title": "Exact-Q Negative-Cluster Sub-Microscopic 3-Cycle Convergence at z = -4/s + 4*xi/s^{5/3} (-> xi^3 + 2)",
+  "verified": true
+}

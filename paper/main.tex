@@ -1,0 +1,304 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=1.80cm,top=1.78cm,bottom=1.85cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\setlist{itemsep=1.5pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\SYT}{\mathrm{SYT}}
+\newcommand{\vertq}{\lambda^{\mathrm{vert}}}
+\newcommand{\horizq}{\lambda^{\mathrm{horiz}}}
+
+\title{\vspace{-1.0cm}\textbf{Sub-Microscopic 3-Cycle Renormalization-Group Self-Similarity, Universal $\mathbb{Z}_3$-Symmetry Obstructions, and Quantitative Rouch\'e Thresholds for Signed Immanant Matching Polynomials}}
+
+\author{Lluis Eriksson\thanks{Independent Researcher, \"Ostersund, Sweden. Contact: \texttt{editor@airr.science}. Prepared under \texttt{AIRR-FOUNDER-1.0} with autonomous discovery, Lean 4.36.0 formalization, and exact-$\mathbb{Q}$ verification assistance from Google Antigravity. Code/Lean/data: MIT; manuscript/figures: CC-BY-4.0.}}
+
+\date{December 6, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.55cm}
+
+\begin{abstract}
+\noindent
+For a positively edge-weighted graph $G=(V,E,w)$ on $n$ vertices and a partition $\lambda\vdash n$, the signed-averaged immanant matching polynomial $\mu_G^\lambda(x)=\sum_{k=0}^{\lfloor n/2\rfloor}(-1)^k\gamma_k(\lambda)m_k(G)x^{n-2k}$, with $\gamma_k(\lambda)=(-1)^k\chi^\lambda(2^k 1^{n-2k})/f^\lambda$, is universally real-rooted for all staircase-plus-vertical-tail partitions $\lambda_{s,w}$ ($2$-core $\delta_s=(s,\dots,1)$, oriented $2$-quotient $((1^w),\emptyset)$) \cite{eriksson2026immanant}. In \cite{eriksson2026rg2quotient}, a $2$-Quotient Renormalization-Group (RG) Self-Similarity Theorem showed that as $s\to\infty$ for fixed $(\mu,\nu)$ ($|\mu|=a,|\nu|=b,a+b=w$), macroscopically $s^w Q_{\lambda(s;\mu,\nu)}(y/s)\to(y-4)^a(y+4)^b$ (eliminating $b\ge 1$ for sufficiently large $s$), while microscopically zooming at $z=\frac{4}{s}+\frac{4u}{s^{3/2}}$ recovers the complete-graph immanant polynomial $\mu_{K_a}^\mu(u)$. That left two key structural open problems: (\textbf{OP1}) resolving all staircase-tail $2$-quotients $\mu=\lambda_{r,v}$ ($r\ge 2$), where $\mu_{K_a}^\mu(u)$ is real-rooted with a $c(r)$-fold root $u^{c(r)}=0$ ($c(r)=\binom{r+1}{2}\ge 3$), and (\textbf{OP2}) deriving an explicit quantitative Rouch\'e threshold $S_0(w)$ for $b\ge 1$. Here we resolve \textbf{OP1} completely in full generality and establish a sharp elementary threshold for \textbf{OP2}. First, we prove an exact $2$-core factorization $\chi^\mu(3^j,2^v,1^{c(r)-3j})/\chi^\mu(2^v,1^{c(r)})=\chi^{\delta_r}(3^j,1^{c(r)-3j})/f^{\delta_r}$ for \emph{every} partition $\mu$ with $2$-core $\delta_r$ and $2$-weight $v$, together with the closed-form staircase $3$-cycle character law $\chi^{\delta_r}(3,1^{c(r)-3})/f^{\delta_r}=-1/(2c(r)-4)=-1/(r^2+r-4)<0$ ($r\ge 2$). Second, via a Transposition-Graph Component Excess Dichotomy ($3e_i-2V_i=-1$ iff isolated $2$-cycle, $=0$ iff isolated $3$-cycle, $\ge +1$ for all other connected components) combined with the Murnaghan--Nakayama $2$-weight cap $N_{(2\text{-cycles})}\le v$, we prove a \emph{Sub-Microscopic $3$-Cycle RG Self-Similarity Theorem} at scale $z=\frac{4}{s}+\frac{4\xi}{s^{5/3}}$: for every oriented $2$-quotient $(\mu,\nu)$ whose $\mu$ has $2$-core $\delta_r$ ($r\ge 2$), the normalized polynomial converges uniformly on compact subsets of $\mathbb{C}$ to the $2$-quotient-invariant $3$-cycle hypergraph polynomial $\Psi_{\delta_r}^{(3)}(\xi)=\sum_{j=0}^{\lfloor c(r)/3\rfloor}\frac{2^j c(r)!}{3^j j!(c(r)-3j)!}\frac{\chi^{\delta_r}(3^j,1^{c(r)-3j})}{f^{\delta_r}}\xi^{c(r)-3j}=\xi^{c(r)}-C_2(\delta_r)\xi^{c(r)-3}+\dots$, where $C_2(\delta_r)=c(r)(c(r)-1)/3\ge 2$. Because $e_1=e_2=0$ forces $\sum\xi_i^2=0$ while $e_3=-C_2(\delta_r)<0$, $\Psi_{\delta_r}^{(3)}(\xi)$ has non-real $\mathbb{Z}_3$-symmetric root orbits, unconditionally disproving real-rootedness of $\lambda(s;\mu,\nu)$ for all sufficiently large $s$ and every $\mu$ with $r(\mu)\ge 2$. Third, using purely algebraic reciprocal product-telescoping (zero transcendental functions), we prove the explicit quantitative Rouch\'e threshold $s\ge 4w^2\cdot 9^w$ (sharpened to $4w^2(9/7)^a 9^b$) for every $b\ge 1$. Fourth, combining these theorems with an exact zero-float multiplicity-aware Sturm census of all $271$ partitions of $1\le w\le 12$ on $K_w$ (finding $23/271$ staircase-tails and zero non-staircase exceptions) establishes the complete large-$s$ asymptotic converse of Open Problem~8.1 for every oriented $2$-quotient of weight $w\le 12$. All structural identities, graph-excess dichotomies, ordered-ring obstructions, and Rouch\'e inequalities are mechanized in 28 constructive Lean 4.36.0 theorems (\texttt{-DwarningAsError=true}, \texttt{0 sorry}, \texttt{0 Classical.choice}) and certified by an AST-audited zero-float exact-$\mathbb{Q}$ suite (\texttt{C01}--\texttt{C16}, 64 \texttt{pytest} checks).
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Let $G=(V,E,w)$ be a positively edge-weighted simple graph on $n$ vertices and $\lambda\vdash n$ a partition with irreducible $S_n$-representation $V^\lambda$ of dimension $f^\lambda$. The \emph{signed-averaged immanant matching polynomial} \cite{eriksson2026immanant}
+\begin{equation}\label{eq:muG}
+\mu_G^\lambda(x) \;:=\; \sum_{k=0}^{\lfloor n/2\rfloor} (-1)^k \gamma_k(\lambda)\, m_k(G)\, x^{n-2k},
+\qquad \gamma_k(\lambda) \;:=\; (-1)^k \frac{\chi^\lambda(2^k 1^{n-2k})}{f^\lambda},
+\end{equation}
+generalizes the classical Heilmann--Lieb matching polynomial ($\lambda=(1^n)$) \cite{heilmann1972theory}. By the Szeg\H{o}--M\"obius reduction \cite{eriksson2026immanant,borcea2009lee}, $\mu_G^\lambda(x)$ is real-rooted for all positively edge-weighted graphs $G$ on $n$ vertices if and only if $\mu_{M_m}^\lambda(x)=x^{n-2w}Q_\lambda(x^2)$ is real-rooted on the $m$-edge matching $M_m$ ($m=\lfloor n/2\rfloor$), where $w=w_2(\lambda)$ is the $2$-weight of $\lambda$ and
+\begin{equation}\label{eq:Qdef}
+Q_\lambda(z) \;:=\; \sum_{k=0}^{w} (-1)^k \binom{m}{k} \gamma_k(\lambda)\, z^{w-k}.
+\end{equation}
+Write $\lambda=\lambda(s;\mu,\nu)\vdash n=c(s)+2w$ for the unique James--Kerber $2$-abacus decomposition \cite{littlewood1951modular,james1981representation} with $2$-core staircase $\delta_s=(s,s-1,\dots,1)$ ($c(s):=\binom{s+1}{2}$) and oriented $2$-quotient $(\mu,\nu)=(\vertq,\horizq)$ ($|\mu|=a, |\nu|=b, a+b=w$), so that $\lambda_{s,w}:=\lambda(s;(1^w),\emptyset)$ is universally real-rooted \cite{eriksson2026immanant}. Open Problem~8.1 of \cite{eriksson2026immanant} asks whether $\lambda=\lambda_{s,w}$ is the \emph{only} universally real-rooted family for all $n\ge 1$.
+
+In \cite{eriksson2026rg2quotient}, we unconditionally resolved Open Problem~8.1 for $w_2(\lambda)\in\{3,4\}$ across all $s\ge 0$ and proved a two-scale $2$-Quotient Renormalization-Group (RG) Self-Similarity Theorem as $s\to\infty$ for fixed $(\mu,\nu)$:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Scale~1 (Macroscopic, $O(s^{-1})$):} $s^w Q_{\lambda(s;\mu,\nu)}(y/s)\to(y-4)^a(y+4)^b$, forcing $b$ negative-disk roots for $s\ge S_0(w)$ whenever $b\ge 1$.
+\item \emph{Scale~2 (Microscopic $2$-Cycle RG, $O(s^{-3/2})$):} Zooming at $z=\frac{4}{s}+\frac{4u}{s^{3/2}}$ yields identically the complete-graph immanant matching polynomial $\mu_{K_a}^\mu(u)=\sum_{d=0}^{\lfloor a/2\rfloor}\frac{a!}{2^d d!(a-2d)!}\frac{\chi^\mu(2^d 1^{a-2d})}{f^\mu}u^{a-2d}$ (and $(-1)^a\mu_{K_b}^{\nu'}(u)$ at $z=-\frac{4}{s}+\frac{4u}{s^{3/2}}$).
+\end{enumerate}
+However, whenever $b=0$ and $\mu$ is itself a staircase-plus-vertical-tail partition $\mu=\lambda_{r,v}$ with $r\ge 2$ ($c(r)=\binom{r+1}{2}\ge 3$, $v\ge 0$), the Scale~2 limit $\mu_{K_w}^{\lambda_{r,v}}(u)$ is \emph{real-rooted} with a $c(r)$-fold root $u^{c(r)}=0$, so Hurwitz's theorem at Scale~2 cannot detect non-real roots! In \cite{eriksson2026rg2quotient}, only the smallest case $r=2,v=0$ ($\mu=(2,1)$) was resolved via an $O(s^{-1/2})$ expansion $u^3+\frac{1}{\sqrt{s}}(\frac{3}{2}u^2-2)+O(s^{-1})$, leaving arbitrary $\mu=\lambda_{r,v}$ ($r\ge 2,v\ge 0$) as \textbf{OP1} and an explicit quantitative threshold $S_0(w)$ for Rouch\'e's theorem as \textbf{OP2}.
+
+In this paper, we uncover the exact \textbf{third scale ($O(s^{-5/3})$)} of the RG hierarchy---governed purely by disjoint $3$-cycles---which resolves \textbf{OP1} not merely for staircase-tail $2$-quotients $\lambda_{r,v}$, but for \emph{every} partition $\mu$ whose $2$-core is $\delta_r$ with $r\ge 2$ (independent of its own $2$-quotient $(\alpha,\beta)$), and we establish a purely algebraic quantitative threshold for \textbf{OP2}. Write $C_p(\tau):=\sum_{\square\in\tau}c(\square)^p$ ($c(i,j)=j-i$).
+
+\begin{theorem}[Exact Staircase $3$-Cycle Character Law and Universal $2$-Core Factorization]\label{thm:char3}
+Let $\mu\vdash a$ be any partition with $2$-core staircase $\delta_r$ ($r\ge 0$, $c=c(r)=\binom{r+1}{2}$) and $2$-weight $v=(a-c)/2\ge 0$.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Universal $2$-Core Factorization:} For every integer $0\le j\le \lfloor c/3\rfloor$,
+\begin{equation}\label{eq:2core_fac}
+\frac{\chi^\mu(3^j, 2^v, 1^{c-3j})}{\chi^\mu(2^v, 1^c)} \;=\; \frac{\chi^{\delta_r}(3^j, 1^{c-3j})}{f^{\delta_r}},
+\end{equation}
+completely independent of the $2$-quotient $(\alpha,\beta)$ of $\mu$ above $\delta_r$.
+\item \textbf{Exact Staircase $3$-Cycle Character Law:} For every $r\ge 2$, the staircase second content moment satisfies $C_2(\delta_r)=\frac{c(r)(c(r)-1)}{3}\in\mathbb{Z}_{\ge 2}$ and the single-$3$-cycle normalized character satisfies
+\begin{equation}\label{eq:chi3_law}
+\frac{\chi^{\delta_r}(3, 1^{c(r)-3})}{f^{\delta_r}} \;=\; -\frac{1}{2c(r)-4} \;=\; -\frac{1}{r^2+r-4} \;<\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sub-Microscopic $3$-Cycle RG Self-Similarity at Scale $s^{-5/3}$ and $\mathbb{Z}_3$-Symmetry Obstruction]\label{thm:rg3}
+Fix any oriented $2$-quotient $(\mu,\nu)$ ($|\mu|=a$, $|\nu|=b$, $a+b=w$) such that $\mu$ has $2$-core staircase $\delta_r$ with $r\ge 2$ ($c=c(r)=\binom{r+1}{2}\ge 3$) and $2$-weight $v=(a-c)/2\ge 0$. Let
+\[
+A_\mu \;:=\; \frac{a!}{2^v v!\,c!}\frac{\chi^\mu(2^v, 1^c)}{f^\mu} \;\neq\; 0
+\]
+denote the nonzero coefficient of $u^c$ in $\mu_{K_a}^\mu(u)$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Universal Sub-Microscopic $3$-Cycle RG Limit ($O(s^{-5/3})$):} Uniformly on compact subsets of $\mathbb{C}$,
+\begin{equation}\label{eq:psi3_limit}
+\lim_{s\to\infty} \frac{\left(\frac{s^{3/2}}{4}\right)^a Q_{\lambda(s;\mu,\nu)}\!\left(\frac{4}{s}+\frac{4\xi}{s^{5/3}}\right)}{A_\mu\, (8/s)^b\, s^{-c/6}}
+\;=\; \Psi_{\delta_r}^{(3)}(\xi)
+\;:=\; \sum_{j=0}^{\lfloor c/3\rfloor} \frac{2^j\,c!}{3^j j!\,(c-3j)!}\,\frac{\chi^{\delta_r}(3^j,1^{c-3j})}{f^{\delta_r}}\,\xi^{c-3j},
+\end{equation}
+which depends \emph{solely} on the $2$-core $\delta_r$ of $\mu$ (invariant under arbitrary changes of the $2$-quotient $(\alpha,\beta)$ of $\mu$ and of $\nu$). Its two leading terms are
+\begin{equation}\label{eq:psi3_lead}
+\Psi_{\delta_r}^{(3)}(\xi) \;=\; \xi^{c(r)} - C_2(\delta_r)\,\xi^{c(r)-3} + \dots \;=\; \xi^{c(r)} - \frac{c(r)\big(c(r)-1\big)}{3}\,\xi^{c(r)-3} + \dots
+\end{equation}
+Symmetrically, if $\nu'$ has $2$-core $\delta_{r'}$ ($r'\ge 2$, $c'=c(r')$), zooming into the negative cluster yields uniformly on compact subsets of $\mathbb{C}$
+\begin{equation}\label{eq:psi3_neg}
+\lim_{s\to\infty} \frac{\left(\frac{s^{3/2}}{4}\right)^b Q_{\lambda(s;\mu,\nu)}\!\left(-\frac{4}{s}+\frac{4\xi}{s^{5/3}}\right)}{(-1)^w A_{\nu'}\, (8/s)^a\, s^{-c'/6}}
+\;=\; \Psi_{\delta_{r'}}^{(3)}(-\xi).
+\end{equation}
+\item \textbf{Universal Non-Real-Rootedness Obstruction (Resolving OP1):} The polynomial $\Psi_{\delta_r}^{(3)}(\xi)$ always possesses non-real roots arranged in $\mathbb{Z}_3$-symmetric orbits $\{\xi_0,\omega\xi_0,\omega^2\xi_0\}$ ($\omega=e^{2\pi i/3}$, $\xi_0\neq 0$). Consequently, for every $(\mu,\nu)$ whose $\mu$ has $2$-core $\delta_r$ with $r\ge 2$ (including all staircase-tail $2$-quotients $\mu=\lambda_{r,v}$, $r\ge 2, v\ge 0$), $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ fails real-rootedness for all sufficiently large $s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit Elementary Quantitative Rouch\'e Threshold for $b\ge 1$]\label{thm:rouche}
+Let $w\ge 1$, let $(\mu,\nu)$ be any oriented $2$-quotient with $|\mu|=a$, $|\nu|=b\ge 1$, $a+b=w$, and set $S:=2s+1$. Whenever $S > 8w^2\cdot 9^w / 7^a$—in particular, for every $s\ge S_0(w):=4w^2\cdot 9^w$ (uniformly over all shapes $\mu,\nu$ of total weight $w$)—we have
+\begin{equation}\label{eq:rouche_bound}
+\left|\left(\frac{S}{2}\right)^w Q_{\lambda(s;\mu,\nu)}\!\left(\frac{2Y}{S}\right) - (Y-4)^a(Y+4)^b\right|
+\;<\; 7^a \;\le\; |(Y-4)^a(Y+4)^b|
+\qquad \text{on } |Y+4|=1.
+\end{equation}
+Consequently, $Q_{\lambda(s;\mu,\nu)}(z)$ has exactly $b$ roots inside $|z+8/S|<2/S$ (strictly in $\operatorname{Re}(z)<-6/S<0$), unconditionally disproving real-rootedness of $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ for every $s\ge 4w^2\cdot 9^w$.
+\end{theorem}
+
+\begin{theorem}[Complete Large-$s$ Asymptotic Classification for All $2$-Weights $w\le 12$]\label{thm:w12}
+Across all $271$ partitions $\mu\vdash w$ with $1\le w\le 12$, the complete-graph immanant matching polynomial $\mu_{K_w}^\mu(u)$ is real-rooted if and only if $\mu$ is a staircase-plus-vertical-tail partition $\lambda_{r,v}$ ($23$ partitions total; zero non-staircase exceptions). Combined with Theorems~\ref{thm:rg3} and~\ref{thm:rouche}, for every oriented $2$-quotient $(\mu,\nu)\neq((1^w),\emptyset)$ of total weight $1\le w\le 12$, $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ fails real-rootedness for all sufficiently large $s$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_submicro_3cycle_rg_universality.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Exact $\mathbb{Z}_3$-symmetric root orbits of $\Psi_{\delta_2}^{(3)}(\xi)=\xi^3-2$ (hollow squares) and $\Psi_{\delta_3}^{(3)}(\xi)=\xi^6-10\xi^3-20$ (hollow circles) compared against exact finite-$s$ zoomed roots of $Q_{\lambda(s;\mu,\emptyset)}(4/s+4\xi/s^{5/3})$ at $s=1000$ for $\mu\in\{(2,1^3),(3,2,1),(3,2,1^3)\}$. \textbf{(b)} Tail- and $2$-quotient-invariant convergence to the exact $\xi^3$-coefficient $(-10)$ across three distinct partitions above $\delta_3$: $\lambda_{3,0}=(3,2,1)$, $\lambda_{3,1}=(3,2,1^3)$, and non-vertical $(5,2,1)=\lambda(3;\emptyset,(1))$ (showing exact $O(s^{-1})$ decay on same-residue coefficients; \texttt{C05}, \texttt{C07}).}\label{fig:psi3}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:char3} (Exact $3$-Cycle Law and $2$-Core Factorization)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:char3}]
+(a) Since irreducible $S_a$-characters are class functions, the Murnaghan--Nakayama rule \cite{james1981representation,macdonald1995symmetric} may be evaluated in any cycle order. Removing the $v$ $2$-cycles (dominoes) first from $\mu$—which has unique $2$-core $\delta_r$ and $2$-weight $v$—forces every valid sequence of $v$ domino removals to terminate at $\delta_r$. By the Littlewood--Farahat $2$-sign theorem \cite{littlewood1951modular,macdonald1995symmetric}, every such domino-removal sequence carries the identical sign $\epsilon_2(\mu)\in\{\pm 1\}$, and the number of sequences is $K_\mu:=\binom{v}{|\alpha|}f^\alpha f^\beta\ge 1$ where $(\alpha,\beta)$ is the $2$-quotient of $\mu$. Therefore, for every $0\le j\le \lfloor c/3\rfloor$,
+\[
+\chi^\mu(3^j, 2^v, 1^{c-3j}) \;=\; \epsilon_2(\mu)\, K_\mu\, \chi^{\delta_r}(3^j, 1^{c-3j}).
+\]
+Specializing to $j=0$ gives $\chi^\mu(2^v, 1^c)=\epsilon_2(\mu) K_\mu f^{\delta_r}\neq 0$. Dividing the two equations cancels $\epsilon_2(\mu) K_\mu$ identically, proving \eqref{eq:2core_fac} (verified across all $r\ge 2$ partitions of $w=3,\dots,10$ in \texttt{C02}).
+
+(b) We give two independent proofs of \eqref{eq:chi3_law}. First, by the Frobenius--Jucys--Murphy formula for $3$-cycles (expanding the central element $\sum_{i<j<k}[(i,j,k)+(i,k,j)]=\sum_{m=1}^c J_m^2 - \binom{c}{2}\mathrm{id}$ in the group algebra $\mathbb{C}[S_c]$, where $J_m=\sum_{i=1}^{m-1}(i,m)$ acts on standard Young tableaux by box contents \cite{jucys1974symmetric,murphy1981new}), any partition $\tau\vdash c$ ($c\ge 3$) satisfies
+\begin{equation}\label{eq:fjm3}
+2\binom{c}{3}\,\frac{\chi^\tau(3,1^{c-3})}{f^\tau} \;=\; C_2(\tau) - \binom{c}{2}.
+\end{equation}
+For the staircase $\delta_r=(r,r-1,\dots,1)$, direct summation gives $C_2(\delta_r)=\frac{r(r-1)(r+1)(r+2)}{12}$ \cite{eriksson2026rg2quotient}. Using $2c(r)=r(r+1)$ (Lean Theorem~1), we obtain the exact algebraic identity $r(r-1)(r+1)(r+2)=4c(r)(c(r)-1)$ (Lean Theorem~4), whence $C_2(\delta_r)=\frac{c(r)(c(r)-1)}{3}$ (always an integer since $3\mid c(r)(c(r)-1)$ for every $r\ge 0$, Lean Theorem~5). Substituting into \eqref{eq:fjm3} yields
+\begin{align*}
+C_2(\delta_r)-\binom{c}{2} &= \frac{c(c-1)}{3}-\frac{c(c-1)}{2} = -\frac{c(c-1)}{6},\\
+\frac{\chi^{\delta_r}(3,1^{c-3})}{f^{\delta_r}} &= \frac{-c(c-1)/6}{c(c-1)(c-2)/3} = -\frac{1}{2c-4} = -\frac{1}{r^2+r-4} < 0
+\end{align*}
+for every $r\ge 2$ ($c\ge 3$, Lean Theorems~2, 3, and~6; verified directly against Murnaghan--Nakayama for $r=2,\dots,7$ in \texttt{C01}).
+
+\emph{Second (combinatorial) proof of strict negativity:} In $\delta_r$, the box $(i,j)$ ($i+j\le r+1$) has hook length $h(i,j)=2(r+1-i-j)+1$, so $h(i,j)=3$ occurs exclusively along the diagonal $i+j=r$. Every one of these $r-1\ge 1$ rim $3$-hooks is an L-shaped hook of leg length $1$, contributing Murnaghan--Nakayama sign $(-1)^1=-1$ with zero sign cancellation, immediately giving $\chi^{\delta_r}(3,1^{c-3})=-\sum_{i=1}^{r-1} f^{\delta_r\setminus H_i}<0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_transposition_graph_excess_and_3cycle_law.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Transposition-Graph Component Excess Dichotomy $3e_i-2V_i$ across all connected component sizes $(V_i,e_i)$: $(2,1)$ is the unique negative-excess component ($-1$, capped at $v$ by Murnaghan--Nakayama), $(3,2)$ is the unique zero-excess component ($0$), and every other component satisfies $3e_i-2V_i\ge +1$ (vanishing at scale $s^{-5/3}$, Lean Theorems~10--14). \textbf{(b)} Exact staircase $3$-cycle character law $-\chi^{\delta_r}(3,1^{c-3})/f^{\delta_r}=1/(r^2+r-4)$ (blue, matching direct Murnaghan--Nakayama on $r=2,\dots,7$) and leading $\xi^{c-3}$ coefficient magnitude $C_2(\delta_r)=c(r)(c(r)-1)/3$ (red, \texttt{C01}).}\label{fig:excess}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:rg3} (Sub-Microscopic $3$-Cycle RG Self-Similarity)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rg3}]
+Set $S:=2s+1$, so $8c(s)=S^2-1$, and restrict to $s\ge w-1$ (the stable $2$-abacus regime of \cite{eriksson2026rg2quotient}). We first prove \eqref{eq:psi3_limit} for $b=0$ ($a=w=c+2v$, $\nu=\emptyset$), then extend to general $b\ge 1$.
+
+\emph{Step 1: Rescaling at $z=\frac{4}{s}+\frac{4\xi}{s^{5/3}}$.}
+Write $X:=\frac{Sz}{8}=1+\varepsilon$. Since $z=\frac{4}{s}+\frac{4\xi}{s^{5/3}}$ and $\frac{S}{8}\cdot\frac{4}{s}=1+\frac{1}{2s}=1+O(S^{-1})$, we have $\varepsilon = \frac{2^{2/3}\,\xi}{S^{2/3}} + O(S^{-1})$, so for every compact disk $|\xi|\le R$ and every integer $p\ge 0$, binomial expansion yields uniformly on $|\xi|\le R$
+\begin{equation}\label{eq:eps_unif}
+\varepsilon^p \;=\; \left(\frac{2^{2/3}\,\xi}{S^{2/3}}\right)^p + O_R\!\left(S^{-\frac{2}{3}p-\frac{1}{3}}\right)
+\qquad (\text{with } O_R = 0 \text{ when } p = 0).
+\end{equation}
+From the exact finite-difference Jucys--Murphy representation in \cite{eriksson2026rg2quotient} (for $b=0$),
+\begin{equation}\label{eq:fd_master}
+\left(\frac{S}{8}\right)^w Q_{\lambda(s;\mu,\emptyset)}(z)
+\;=\; \sum_{p=0}^{w} \binom{w}{p}\varepsilon^p\, \Delta_k^{w-p}\!\left[\left(1+\sum_{r\ge 1}\frac{q_r(k)}{S^{2r}}\right)\, T_\mu(k;S)\right],
+\end{equation}
+where $\Delta_k^m f := \sum_{k=0}^m (-1)^k\binom{m}{k}f(k)$, $\deg_k(q_r)\le 2r$, and
+\[
+T_\mu(k;S) \;=\; \frac{1}{f^\mu}\operatorname{tr}_{V^\mu}\!\left(\prod_{r=w-k+1}^w\!\left(1-\frac{2}{S}J_r\right)\right)
+\;=\; \sum_{d=0}^{w}\left(-\frac{2}{S}\right)^d \frac{1}{f^\mu}\operatorname{tr}_{V^\mu}\!\left(e_d(J_{w-k+1},\dots,J_w)\right).
+\]
+
+\emph{Step 2: The Transposition-Graph Component Excess Dichotomy.}
+Expand the elementary symmetric polynomial in the Jucys--Murphy elements as
+\[
+e_d(J_{w-k+1},\dots,J_w)
+\;=\; \sum_{w-k+1\le r_1<\dots<r_d\le w}\;\sum_{i_1<r_1,\dots,i_d<r_d}(i_1,r_1)\cdots(i_d,r_d).
+\]
+To each ordered $d$-tuple of transpositions $\tau=((i_1,r_1),\dots,(i_d,r_d))$, associate the simple graph $G(\tau)$ on vertex set $[w]$ with $d$ edges $\{i_q,r_q\}$ (since $r_1<\dots<r_d$ and $i_q<r_q$, all upper endpoints $r_q$ are distinct, so $G(\tau)$ has no multi-edges). Let $G(\tau)$ have $C_{\mathrm{non}}$ nontrivial connected components with vertex counts $V_i\ge 2$ and edge counts $e_i\ge V_i-1$ ($\sum e_i=d$, total support $V_{\mathrm{non}}=\sum V_i$). Grouping tuples by their labelled-order component pattern—fixing the relative order $x_1<\dots<x_{V_{\mathrm{non}}}$ of all $V_{\mathrm{non}}$ active vertices and the position $x_q=r_1$ of the smallest upper endpoint (which fixes the cycle type $\rho=\mathrm{cyc}(\tau)$)—the exact tuple count for every $0\le k\le w$ is $\sum_{t=0}^{k-1}\binom{w-t-1}{q-1}\binom{t}{V_{\mathrm{non}}-q}$ (with $x_q=w-t$). Because binomial polynomials vanish automatically outside the valid range of $t$ for $0\le k\le w$, this sum is a single polynomial in $k$ of degree $m\le V_{\mathrm{non}}$ with no piecewise breaks.
+
+Because $\Delta_k^m$ annihilates every polynomial of degree $<m$, a term of order $S^{-d}$ and $k$-degree $m$ can survive $\Delta_k^m$ ($m=w-p$) with order $\varepsilon^{w-m} S^{-d}\sim S^{-\frac{2}{3}w - (d - \frac{2}{3}m)}$. Multiply the exponent excess by $3$:
+\begin{equation}\label{eq:excess_sum}
+3d - 2m \;\ge\; 3d - 2V_{\mathrm{non}} \;=\; \sum_{i=1}^{C_{\mathrm{non}}} (3e_i - 2V_i).
+\end{equation}
+For every connected component $(V_i\ge 2, e_i\ge V_i-1)$, elementary arithmetic (Lean Theorems~10--13; \texttt{C10}) gives the exact trichotomy:
+\begin{itemize}
+\item $3e_i - 2V_i = -1 \iff (V_i, e_i) = (2, 1)$ (an isolated $2$-cycle),
+\item $3e_i - 2V_i = 0 \iff (V_i, e_i) = (3, 2)$ (an isolated $3$-cycle),
+\item $3e_i - 2V_i \ge +1$ for \emph{every} other connected component ($V_i\ge 4$ or $e_i\ge V_i$).
+\end{itemize}
+Let $n_2$ be the number of isolated $(2,1)$-components, $n_3$ the number of isolated $(3,2)$-components, and $n_{\mathrm{other}}$ the number of all remaining components. Crucially, the product permutation $\rho$ contains at least $n_2$ disjoint $2$-cycles (each isolated $(2,1)$-component contributes one disjoint $2$-cycle to $\rho$). Because $\mu$ has $2$-weight $v$, the Murnaghan--Nakayama rule gives $\chi^\mu(\rho)=0$ whenever $\rho$ contains more than $v$ disjoint $2$-cycles. Thus every nonzero trace term satisfies $n_2\le v$, and therefore (Lean Theorem~14)
+\[
+3d - 2m \;\ge\; -n_2 + n_{\mathrm{other}} \;\ge\; -v,
+\]
+with equality (achieving the leading sub-microscopic scale $S^{-\frac{2}{3}w + \frac{1}{3}v}=S^{-\frac{2}{3}c - v}$, Lean Theorem~9) \emph{if and only if} $n_2=v$, $n_{\mathrm{other}}=0$, $m=V_{\mathrm{non}}=2v+3j$ ($j:=n_3\ge 0$), and $\rho=(3^j, 2^v, 1^{c-3j})$. Every other graph pattern has $3d-2m\ge -v+1$, contributing at most $O(S^{-1/3})$ relative to $S^{-\frac{2}{3}c-v}$. Likewise, any $S^{-2r}q_r(k)$ correction from $B_k(s)$ ($r\ge 1$, $\deg_k\le 2r$) has scaled excess $3(2r)-2(2r)=2r\ge 2$ ($O(S^{-2/3})$, Lean Theorem~15), and the $O(S^{-1})$ shift inside $\varepsilon$ contributes $O(S^{-1/3})$.
+
+\emph{Step 3: Exact evaluation of the $(3^j,2^v,1^{c-3j})$ leading coefficient.}
+For an isolated $3$-cycle on $\{x_1<x_2<x_3\}$ to be formed by two ordered transpositions $(i_1,r_1)(i_2,r_2)$ with $w-k+1\le r_1<r_2\le w$ and $i_q<r_q$, we must have $r_2=x_3$ and $r_1=x_2\ge w-k+1$, leaving \emph{exactly two} ordered factorizations: $(x_1,x_2)(x_2,x_3)=(x_1,x_2,x_3)$ and $(x_1,x_2)(x_1,x_3)=(x_1,x_3,x_2)$. Summing over $w-k+1\le x_2<x_3\le w$ and $1\le x_1<x_2$ gives (writing $x_2=w-t$, $0\le t\le k-1$, with $t$ choices for $x_3$):
+\[
+N_3(k,w) \;=\; 2\sum_{t=0}^{k-1} t(w-1-t) \;=\; -\frac{2}{3}k^3 + wk^2 - \left(w-\frac{2}{3}\right)k
+\]
+(proved inductively in Lean Theorem~7; verified combinatorially in \texttt{C09}). Meanwhile each isolated $2$-cycle contributes $N_2(k,w)=\sum_{t=0}^{k-1}(w-1-t)=-\frac{1}{2}k^2+(w-\frac{1}{2})k$. Because disjointness of the $v$ $2$-cycles and $j$ $3$-cycles removes only lower-degree collision terms in $k$, the leading $k^{2v+3j}$ term of the count of ordered $(v+2j)$-tuples of type $(3^j,2^v,1^{c-3j})$ is identically
+\[
+\frac{1}{v!\,j!}\left(-\frac{k^2}{2}\right)^v\left(-\frac{2k^3}{3}\right)^j
+\;=\; \frac{(-1)^{v+j}\, 2^{j-v}}{v!\,j!\,3^j}\,k^{2v+3j}.
+\]
+Applying $\Delta_k^{2v+3j}[k^{2v+3j}]=(-1)^{2v+3j}(2v+3j)!$ inside \eqref{eq:fd_master} gives for each $0\le j\le \lfloor c/3\rfloor$:
+\[
+\binom{w}{2v+3j}\left(\frac{2^{2/3}\xi}{S^{2/3}}\right)^{c-3j}\left(-\frac{2}{S}\right)^{v+2j}
+\frac{(-1)^{v+j}\,2^{j-v}}{v!\,j!\,3^j}(-1)^{2v+3j}(2v+3j)!\,\frac{\chi^\mu(3^j,2^v,1^{c-3j})}{f^\mu}.
+\]
+The overall sign $(-1)^{v+j}(-1)^{v+2j}(-1)^{2v+3j}=(-1)^{4v+6j}=+1$ cancels identically (Lean Theorem~8), the powers of $2$ simplify to $2^{\frac{2}{3}(c-3j)+(v+2j)+(j-v)}=2^{\frac{2}{3}c}\cdot 2^j$, and $\binom{w}{2v+3j}(2v+3j)!=\frac{w!}{(c-3j)!}$. Applying Theorem~\ref{thm:char3}(a) ($\chi^\mu(3^j,2^v,1^{c-3j})=\chi^\mu(2^v,1^c)\frac{\chi^{\delta_r}(3^j,1^{c-3j})}{f^{\delta_r}}$) and factoring out $A_\mu = \frac{w!}{2^v v!\,c!}\frac{\chi^\mu(2^v,1^c)}{f^\mu}$ gives
+\[
+\frac{w!}{v!\,j!\,3^j(c-3j)!}\frac{\chi^\mu(2^v,1^c)}{f^\mu}
+\;=\; A_\mu \cdot \frac{2^v\, c!}{j!\,3^j(c-3j)!}.
+\]
+Dividing \eqref{eq:fd_master} by $(S/8)^w$ and using $\left(\frac{8}{S}\right)^w \cdot 2^v \cdot 2^{\frac{2}{3}c} S^{-\frac{2}{3}c-v} = \left(\frac{4}{s^{3/2}}\right)^w s^{-c/6}\big(1+O(s^{-1})\big)$ (noting $w=c+2v$ and $S=2s+1$) yields
+\[
+\left(\frac{s^{3/2}}{4}\right)^w Q_{\lambda(s;\mu,\emptyset)}\!\left(\frac{4}{s}+\frac{4\xi}{s^{5/3}}\right)
+\;=\; A_\mu\, s^{-c/6}\!\left(\Psi_{\delta_r}^{(3)}(\xi) + O_R(s^{-1/3})\right)
+\]
+uniformly on $|\xi|\le R$, proving \eqref{eq:psi3_limit} for $b=0$ (\texttt{C04}--\texttt{C07}). Its $\xi^{c-3}$ coefficient is $2\cdot\frac{c(c-1)(c-2)}{3}\cdot\left(-\frac{1}{2(c-2)}\right)=-\frac{c(c-1)}{3}=-C_2(\delta_r)$ by Theorem~\ref{thm:char3}(b), establishing \eqref{eq:psi3_lead}.
+
+\emph{Step 4: Extension to $b=|\nu|\ge 1$ and negative-cluster conjugation.}
+For $b\ge 1$, writing $k=j'+\ell$ ($j'$ dominoes from $\mu$, $\ell$ from $\nu$) in the $2$-abacus representation of \cite{eriksson2026rg2quotient}, the $\ell$-sum contributes $(X+1)^b(8/S)^b=(8/s)^b(1+O_R(S^{-2/3}))$. Every $B_k(s)$ correction $S^{-2r'}q_{r'}(j'+\ell)$ ($r'\ge 1$, $\deg_{j'}\le 2r'$) has scaled excess $3(2r')-2(2r')=2r'\ge 2$ (order $O(S^{-2/3})$), while by the SYT degree bound of \cite{eriksson2026rg2quotient}, any $q\ge 1$ factors from $\Phi_s(\alpha,\beta)/\Phi_s(\mu,\nu)-1$ of total $S^{-1}$-order $m_2\ge 2q$ add at most $m_2-q$ to $\deg_{j'}$, yielding scaled excess $3m_2-2(m_2-q)=m_2+2q\ge 4q\ge 4$ (order $O(S^{-4/3})$, Lean Theorem~15). Together with the $O_R(S^{-1/3})$ binomial remainder from \eqref{eq:eps_unif}, all cross-runner and $B_k$ corrections vanish relative to $S^{-\frac{2}{3}c-v}$, decoupling the $j'$-sum and proving \eqref{eq:psi3_limit} for arbitrary $b\ge 1$ (\texttt{C08}). The negative-cluster formula \eqref{eq:psi3_neg} follows immediately by conjugation $Q_{\lambda(s;\mu,\nu)}(z)=(-1)^w Q_{\lambda(s;\nu',\mu')}(-z)$ (\texttt{C13}).
+
+\emph{Step 5: Proof of (b) (Universal Non-Real-Rootedness Obstruction).}
+Write $\Psi_{\delta_r}^{(3)}(\xi)=\xi^c+e_1\xi^{c-1}+e_2\xi^{c-2}+e_3\xi^{c-3}+\dots$, where $e_1=e_2=0$ and $e_3=-C_2(\delta_r)=-\frac{c(c-1)}{3}\le -2<0$ (since $r\ge 2\implies c\ge 3$). If all $c$ roots $\xi_1,\dots,\xi_c$ of $\Psi_{\delta_r}^{(3)}$ were real, Newton's identity $\sum_{i=1}^c \xi_i^2 = e_1^2-2e_2=0$ would force $\xi_1=\dots=\xi_c=0$ (Lean Theorems~16--18), contradicting $e_3\neq 0$. Furthermore, since $\Psi_{\delta_r}^{(3)}(\xi)=\xi^{c\bmod 3}R(\xi^3)$, every nonzero root $\xi_0$ generates a full $\mathbb{Z}_3$-orbit $\{\xi_0,\omega\xi_0,\omega^2\xi_0\}$ (Lean Theorem~19) containing a non-real conjugate pair. By Hurwitz's theorem (applied to the uniform limit \eqref{eq:psi3_limit} on a disk enclosing a non-real root $\xi_0$ of $\Psi_{\delta_r}^{(3)}$), $Q_{\lambda(s;\mu,\nu)}(z)$ has non-real roots for all sufficiently large $s$, disproving real-rootedness of $\mu_{M_{\lfloor n/2\rfloor}}^{\lambda(s;\mu,\nu)}(x)$ (\texttt{C03}, \texttt{C14}).
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_multiscale_rg_hierarchy_and_asymptotic_coverage.png}
+\vspace{-14pt}
+\caption{\textbf{(a)} Complete large-$s$ asymptotic classification of all non-staircase oriented $2$-quotients $(\mu,\nu)\neq((1^w),\emptyset)$ across $w=1,\dots,12$ (zero unresolved, \texttt{C15}): blue = Theorem~\ref{thm:rouche} ($b\ge 1$, explicit $S_0(w)$); orange = Theorem~\ref{thm:rg3} ($b=0, r(\mu)\ge 2$, universal $3$-cycle RG); green = Theorem~\ref{thm:w12} ($b=0, r(\mu)\le 1$, non-real $\mu_{K_w}^\mu$). \textbf{(b)} Three-scale RG hierarchy ($O(s^{-1})\to O(s^{-3/2})\to O(s^{-5/3})$) for $\mu=\lambda_{3,1}=(3,2,1^3)$, showing exact outer real $2$-cycle roots (squares) and exact non-real $3$-cycle roots (circles) across $s=64,\dots,27000$.}\label{fig:coverage}
+\vspace{-6pt}
+\end{figure}
+
+\section{Proofs of Theorems~\ref{thm:rouche} and~\ref{thm:w12} (Quantitative Rouch\'e Bound and $w\le 12$ Classification)}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rouche}]
+Set $P_s(Y):=\left(\frac{S}{2}\right)^w Q_{\lambda(s;\mu,\nu)}\!\left(\frac{2Y}{S}\right)$ and $P_0(Y):=(Y-4)^a(Y+4)^b$. Assume $S>8w^2\cdot 9^w/7^a = 8w^2(9/7)^a 9^b$. Since $w\ge 1$, $a\ge 0$, and $b\ge 1$, this hypothesis automatically implies $S>72w^2>16w^2$ (and whenever $s\ge 4w^2\cdot 9^w$, $S=2s+1>8w^2\cdot 9^w\ge 16w^2$ holds directly, Lean Theorem~24). From the exact $2$-abacus representation of \cite{eriksson2026rg2quotient},
+\[
+P_s(Y) - P_0(Y) \;=\; \sum_{k=1}^{w}(-1)^k Y^{w-k} \sum_{j+\ell=k}(-1)^\ell \binom{a}{j}\binom{b}{\ell} 4^k\,\big(E_{j,\ell}(s)-1\big),
+\]
+where each $E_{j,\ell}(s)$ is a convex SYT-average of products $F(\alpha,\beta;s)=\prod_{i=1}^L (1+\delta_i)$ consisting of:
+\begin{enumerate}[label=(\arabic*)]
+\item $k\le w$ factors $f_r := \frac{S^2(N_r-\delta)}{8N_r(N_r-1)}$ with $N_r:=n-2r$ ($0\le r\le k-1$, so $8N_r=S^2-1+16(w-r)$). By Lean Theorem~22, every $f_r$ satisfies $0 < 1 - f_r \le \frac{24w}{S^2}$;
+\item $k\le w$ content factors $1\mp\frac{2c(\square)}{S}$ with $|c(\square)|\le w-1$, each having $|\delta_i|\le \frac{2(w-1)}{S}$;
+\item $|M|\le ab\le \frac{w^2}{4}$ cross-runner $\Phi_s$-factors $1-\frac{4}{D^2}$ with $D=S-2c(\square_1)+2c(\square_2)\ge S-2(w-2)\ge \frac{S}{2}$ (as $S\ge 16w^2\ge 4w$), each having $|\delta_i|=\frac{4}{D^2}\le \frac{16}{S^2}$.
+\end{enumerate}
+Summing all factor deviations yields
+\[
+\sigma \;:=\; \sum_{i=1}^L |\delta_i| \;\le\; \frac{24w^2}{S^2} + \frac{2w(w-1)}{S} + \frac{4w^2}{S^2} \;\le\; \frac{4w^2}{S} \;\le\; \frac{1}{2}
+\]
+for every $w\ge 1$ and $S\ge 16w^2$ (Lean Theorem~23). By induction on $L$ using the elementary algebraic inequality $(1+\eta)(1-\tau-\eta)\le 1-\tau$ for $\eta,\tau\ge 0$ (Lean Theorem~20), we obtain $\prod_{i=1}^L(1+|\delta_i|)\le \frac{1}{1-\sigma}$; since $\sigma\le\frac{1}{2}$, $\frac{1}{1-\sigma}\le 1+2\sigma$ (Lean Theorem~21). Hence
+\[
+\big|F(\alpha,\beta;s)-1\big| \;\le\; \prod_{i=1}^L (1+|\delta_i|) - 1 \;\le\; 2\sigma \;\le\; \frac{8w^2}{S},
+\]
+and by convexity $|E_{j,\ell}(s)-1|\le \frac{8w^2}{S}$ for all $(j,\ell)$. On the circle $|Y+4|=1$, we have $|Y|\le 5$ and $|Y-4|\ge 7$, so $|P_0(Y)|=|Y-4|^a|Y+4|^b\ge 7^a$ while
+\[
+|P_s(Y)-P_0(Y)| \;\le\; \sum_{k=1}^{w}\sum_{j+\ell=k}\binom{a}{j}\binom{b}{\ell}4^k 5^{w-k}\frac{8w^2}{S}
+\;=\; \frac{8w^2(9^w-5^w)}{S} \;<\; \frac{8w^2\cdot 9^w}{S} \;<\; 7^a \;\le\; |P_0(Y)|
+\]
+whenever $S>8w^2\cdot 9^w/7^a$ (verified in exact $\mathbb{Q}$ in \texttt{C11}). By Rouch\'e's theorem, $P_s(Y)$ has exactly $b$ roots inside $|Y+4|<1$, so $Q_\lambda(z)$ has $b$ roots inside $|z+8/S|<2/S$ (strictly in $\operatorname{Re}(z)<-6/S<0$), disproving real-rootedness of $\mu_{M_m}^\lambda(x)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:w12}]
+Using exact zero-float Murnaghan--Nakayama characters and recursive multiplicity-aware Sturm sequences (\texttt{all\_roots\_real\_with\_mult} in \texttt{verify\_immanant\_3cycle\_rg.py}), we exhaustively audit all $271$ partitions $\mu\vdash w$ for $1\le w\le 12$ (\texttt{C12}; the partition-count arithmetic totals $271$ and $23$ are checked in Lean Theorem~28). Exactly $23$ partitions have real-rooted $\mu_{K_w}^\mu(u)$, coinciding identically with the $23$ staircase-plus-vertical-tail partitions $\lambda_{r,v}$ ($1\le w\le 12$, zero non-staircase exceptions). Now let $(\mu,\nu)\neq((1^w),\emptyset)$ be any oriented $2$-quotient of total weight $1\le w\le 12$:
+\begin{itemize}
+\item If $b=|\nu|\ge 1$, Theorem~\ref{thm:rouche} disproves real-rootedness for all $s\ge 4w^2\cdot 9^w$.
+\item If $b=0$ and $\mu$ has $2$-core $\delta_r$ with $r\ge 2$, Theorem~\ref{thm:rg3}(b) disproves real-rootedness for all sufficiently large $s$.
+\item If $b=0$ and $\mu$ has $2$-core $\delta_r$ with $r\in\{0,1\}$, then $\mu\neq(1^w)$ is \emph{not} a staircase-tail partition, so by \texttt{C12} $\mu_{K_w}^\mu(u)$ has a non-real root, and Hurwitz's theorem at Scale~2 \cite{eriksson2026rg2quotient} disproves real-rootedness for all sufficiently large $s$.
+\end{itemize}
+All non-staircase oriented $2$-quotients of weight $1\le w\le 12$ are thus unconditionally resolved (\texttt{C15}).
+\end{proof}
+
+\section{Verification Architecture, Scope Separation, and Open Problems}
+
+\paragraph{Honest Scope Separation.}
+We separate three verification layers explicitly:
+(1) \textbf{Unconditionally proved in full generality} (Theorems~\ref{thm:char3}--\ref{thm:rouche}): exact $2$-core factorization \eqref{eq:2core_fac} and staircase $3$-cycle character law \eqref{eq:chi3_law} for all $r\ge 2$; Sub-Microscopic $3$-Cycle RG Self-Similarity \eqref{eq:psi3_limit}--\eqref{eq:psi3_lead} and non-real $\mathbb{Z}_3$-orbit obstruction for \emph{every} oriented $2$-quotient $(\mu,\nu)$ whose $\mu$ has $2$-core $\delta_r$ ($r\ge 2$), completely resolving \textbf{OP1} of \cite{eriksson2026rg2quotient}; and the explicit purely algebraic quantitative Rouch\'e threshold $S_0(w)=4w^2\cdot 9^w$ (and $4w^2(9/7)^a 9^b$) for all $b\ge 1$;
+(2) \textbf{Mechanized in Lean 4.36.0 and certified in exact $\mathbb{Q}$}: \texttt{lean/Immanant3CycleRG.lean} compiles cleanly with \texttt{-DwarningAsError=true} (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 grind}, 28 theorems audited via \texttt{\#print axioms}, certifying all staircase identities, $N_3(k,w)$ cubic induction, component excess trichotomy, $\Phi_s/B_k$ sub-microscopic vanishing, ordered-ring power-sum contradiction, cyclotomic $\mathbb{Z}_3$-orbit identity, all algebraic Rouch\'e bounds, and arithmetic totals for $r\le 6$ and $w\le 12$), while \texttt{verify\_immanant\_3cycle\_rg.py} (AST-pure zero-float pure stdlib, \texttt{C01}--\texttt{C16}, SHA-256 manifest) and 64 adversarial \texttt{pytest} checks verify exact convergence up to $s=27000$, all $271$ complete-graph polynomials $\mu_{K_w}^\mu(u)$ for $w\le 12$, and complete large-$s$ coverage (\texttt{C15});
+(3) \textbf{Remaining open frontier}: (i) large-$s$ partitions with $b=0$, $w\ge 13$, and $2$-core $r(\mu)\in\{0,1\}$ ($\mu\neq(1^w)$), reduced solely to non-real-rootedness of $\mu_{K_w}^\mu(u)$; and (ii) finite-$s$ partitions with $s\ge 4, w\ge 5, n\ge 24$ below the asymptotic threshold.
+
+\paragraph{Three Open Problems for the Research Cluster.}
+\begin{enumerate}[label=\textbf{Open Problem~\arabic*.},align=left,leftmargin=*]
+\item \emph{Complete-graph real-rootedness for empty/single-box $2$-cores ($r\in\{0,1\}$, all $w\ge 13$):} Prove that for every partition $\mu\vdash w$ with $2$-core $\delta_0=\emptyset$ or $\delta_1=(1)$ and $\mu\neq(1^w)$, the complete-graph immanant matching polynomial $\mu_{K_w}^\mu(u)$ has a non-real root. Combined with Theorems~\ref{thm:rg3} and~\ref{thm:rouche}, this would close the \emph{entire} large-$s$ asymptotic converse of Open Problem~8.1 for every $w\ge 1$.
+\item \emph{Higher $p$-cycle sub-microscopic RG hierarchy ($O(s^{-(2p-1)/p})$):} Extend the transposition-graph excess $p\,e_i-(p-1)V_i$ to analyze $p$-cycle scaling $z=\frac{4}{s}+\frac{4\xi}{s^{(2p-1)/p}}$ for partitions whose $2$- and $3$-cycle weights vanish simultaneously, and test whether complete-hypergraph $p$-cycle immanant polynomials govern higher-order multiple-root unfoldings.
+\item \emph{Polynomial quantitative $S_0(w)$ and finite-$s$ resolution of $s\ge 4, w\ge 5, n\ge 24$:} Sharpen the exponential Rouch\'e threshold $4w^2\cdot 9^w$ of Theorem~\ref{thm:rouche} to a polynomial bound in $w$ (by controlling sign cancellations in $\sum_{j+\ell=k}(-1)^\ell\binom{a}{j}\binom{b}{\ell}$ or via direct $2$-abacus inequalities), and resolve the minimal remaining finite-$s$ open frontier $n=24$ ($s=4,w=7$) and $n=25$ ($s=5,w=5$).
+\end{enumerate}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
